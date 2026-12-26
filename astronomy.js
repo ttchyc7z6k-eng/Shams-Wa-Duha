@@ -68,14 +68,22 @@ function stateAt(t,loc,id='sistani'){
  const guide={defined:shadowExists,reverse,delta,angle:Math.abs(delta)/RAD,shadowAz,qibla:q};
  const raw=sunAbove&&s.aboveNoon&&s.z>=0?p.shadow-s.z:NaN,frac=valid(raw)?Math.max(0,Math.floor(raw*7+1e-9)):null;
  const active=[...prev.rows,...a.rows,...n.rows].filter(r=>valid(r[1])&&valid(r[2])&&t>=r[1]&&t<r[2]);
- const night=[prev,a].find(x=>valid(x.s.set)&&valid(x.nightEnd)&&t>=x.s.set&&t<x.nightEnd);
+ const night=[prev,a].find(x=>valid(x.s.mg)&&valid(x.nightEnd)&&t>=x.s.mg&&t<x.nightEnd);
+ const nightThird=night?(t<night.third?'الثلث الأول من الليل':t<night.last?'الثلث الثاني من الليل':'الثلث الثالث من الليل'):null;
+ const midnight=!!night&&valid(night.mid)&&t>=night.mid&&t<night.mid+M;
+ const adhan=[['الفجر',s.fo,'#9ddbf7'],['الظهرين',s.dh,'#f3d36a'],['العشاءين',s.mg,'#c9a2e8']].find(([,at])=>valid(at)&&t>=at&&t<at+5*M);
  let natural;
- if(sunAbove)natural=t<s.transit?'قبل الزوال':t>=s.transit&&t<s.transit+M?'الزوال':'بعد الزوال';
- else if(valid(s.f)&&t>=s.f&&t<s.rise)natural='الفجر الصادق';
- else if(night)natural=valid(night.mid)&&Math.abs(t-night.mid)<M?'منتصف الليل الشرعي':t<night.third?'الثلث الأول من الليل':t<night.last?'الثلث الثاني من الليل':'الثلث الأخير من الليل';
- else natural=day?'الشروق أو الغروب':'الليل';
+ if(valid(s.set)&&valid(s.mg)&&t>=s.set&&t<s.mg)natural='الغروب';
+ else if(valid(s.rise)&&t>=s.rise&&t<s.rise+5*M)natural='الشروق';
+ else if(valid(s.f)&&valid(s.rise)&&t>=s.f&&t<s.rise)natural='الفجر الصادق';
+ else if(sunAbove)natural=t<s.transit?'قبل الزوال':t<s.transit+M?'بداية الزوال':'بعد الزوال';
+ else if(midnight)natural='منتصف الليل الشرعي';
+ else if(nightThird)natural=nightThird;
+ else if(day&&valid(s.rise)&&Math.abs(t-s.rise)<5*M)natural='الشروق';
+ else if(day&&valid(s.set)&&Math.abs(t-s.set)<5*M)natural='الغروب';
+ else natural='الليل';
  const unavailable=!valid(s.rise)||!valid(s.set)||!valid(a.mid);
- return {t,loc,date,a,prev,n,s,p,day,sunAbove,shadowExists,q,guide,alignment,frac,active,natural,unavailable,night,dayNorth:s.dayNorth};
+ return {t,loc,date,a,prev,n,s,p,day,sunAbove,shadowExists,q,guide,alignment,frac,active,natural,nightThird,midnight,adhan,unavailable,night,dayNorth:s.dayNorth};
 }
 function angleAt(t,state){
  // Same equal-time orientation as the approved Sundial V0.12.2. Noon points

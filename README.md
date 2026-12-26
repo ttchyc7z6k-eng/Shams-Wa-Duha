@@ -1,7 +1,7 @@
 # الشمس وضحاها | Shams Wa Duha
 **فكرة وتطوير: يوسف العبدالمحسن**
 
-V1.0.0 — Interactive solar dial, prayer virtues, and Qibla guidance.
+V1.0.1 — Interactive solar dial, prayer virtues, and Qibla guidance.
 
 ## Web app
 The application is served from this repository's root on GitHub Pages. Open `index.html` via an HTTPS static host. No server-side dependency or account is required.
@@ -15,6 +15,6 @@ The application is served from this repository's root on GitHub Pages. Open `ind
 
 ## Source and tests
 The root contains the deployable application, its source template (`interface.html`), astronomy and fiqh calculations, renderer and controls.
-Run `node build.cjs` to regenerate the static shell, manifest, icons, and local standalone preview. The build and the two tests use `@napi-rs/canvas`. Run `node test.cjs` and `node ui-test.cjs`. These tests verify calculations and simulated DOM interactions; they do not replace physical device testing.
+Run `node build.cjs` to regenerate the static shell, manifest, icons, and local standalone preview. The build and tests use `@napi-rs/canvas`. Run `node test.cjs`, `node ui-test.cjs` and `node regression-101.cjs`. These tests verify calculations and simulated DOM interactions; they do not replace physical device testing.
 
-Authority profiles were ported from the approved Kitaban Timings v22.2.0 source. The application and its data are independent of the Kitaban widget/app.
+Authority profiles were ported from the approved Kitaban Timings v22.2.0 source. The standalone application retains independent preferences. Kitaban V23.0.0 incorporates the same dial engine as an alternate home view with shared location and authority settings; the Scriptable widgets are unchanged.

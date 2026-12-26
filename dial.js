@@ -46,7 +46,7 @@ function paintDial(ctx,W,H,st,view={},options={}){
  for(const k of [0,2,4,6,7,14]){
   const rad=r0+hG*k/7;if(rad<.003||rad>.805)continue;
   ellipse(rad,.01,null,'#091911',R*.006);
-  const active=st.sunAbove&&st.frac!==null&&[0,2,4,6,7,14].filter(x=>x<=st.frac).pop()===k;
+  const active=st.t>=st.s.transit&&st.sunAbove&&st.frac!==null&&[0,2,4,6,7,14].filter(x=>x<=st.frac).pop()===k;
   if(active){ctx.save();ctx.shadowColor='#92f1d3';ctx.shadowBlur=R*.025;ellipse(rad,.011,null,'#91efd2',R*.006);ctx.restore()}else ellipse(rad,.01,null,'#a5a89088',R*.002)
  }
  // Physically computed ground shadow, clipped by the plate itself.
@@ -113,12 +113,14 @@ function paintDial(ctx,W,H,st,view={},options={}){
   ctx.restore()
  }
  const daytimeFactor=clamp((st.p.alt/RAD+.833)/1.7);
- sphere(...dot,R*.011,st.day,1);
+ // Civil-time marker is distinct from the true-azimuth solar projection.
+ if(st.day)line([P(angleAt(st.t,st),.827,.024),P(angleAt(st.t,st),.853,.024)],'#fff0c5',R*.005);
+ else sphere(...dot,R*.019,false,.92);
  if(st.p.alt>=-.833*RAD){
   // Spherical orbit: radial projection cos(alt), vertical height sin(alt).
   // At negative altitude the sphere sinks behind the horizon; its time dot remains.
-  const rho=.95*Math.cos(st.p.alt),height=.95*Math.sin(st.p.alt),[sx,sy,sz]=V(st.p.az,rho,height),ground=C(sx,sy,.025),sky=C(sx,sy,sz+.025);
-  if(height>0.015){line([ground,sky],'#ffdb8a99',R*.0025,[R*.006,R*.009]);sphere(...ground,R*.006,true,.8)}
+  const rho=.881*Math.cos(st.p.alt),height=.881*Math.sin(st.p.alt),[sx,sy,sz]=V(st.p.az,rho,height),ground=C(sx,sy,.025),sky=C(sx,sy,sz+.025);
+  line([ground,sky],'#ffdb8a99',R*.0025,[R*.006,R*.009]);sphere(...ground,R*.009,true,.9);
   if(st.alignment==='sun')box3D(st.p.az,rho,.097,.097,Math.max(0,height),true);
   else if(daytimeFactor>0){
    // A low solar globe is occulted at the projected surface, rather than
@@ -128,6 +130,6 @@ function paintDial(ctx,W,H,st,view={},options={}){
    if(st.p.alt<3*RAD){ctx.beginPath();ctx.rect(0,0,W,ground[1]+sr*clamp((st.p.alt/RAD+.833)/3.833));ctx.clip()}
    sphere(...sky,sr,true,daytimeFactor);ctx.restore();
   }
- }else sphere(...dot,R*.026,false,1);
- return {gnomonHeight:hG,zeroRadius:r0,compassRadius:compR,sunAltitude:st.p.alt/RAD}
+ }
+ return {gnomonHeight:hG,zeroRadius:r0,compassRadius:compR,sunAltitude:st.p.alt/RAD,activeRing:st.sunAbove&&st.t>=st.s.transit&&st.frac!==null?[0,2,4,6,7,14].filter(x=>x<=st.frac).pop():null,projection:st.day?P(st.p.az,.881*Math.cos(st.p.alt),.025):null,solarCenter:st.day?P(st.p.az,.881*Math.cos(st.p.alt),.881*Math.sin(st.p.alt)+.025):null}
 }
