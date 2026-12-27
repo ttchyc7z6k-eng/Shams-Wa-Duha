@@ -4,11 +4,11 @@ const template=fs.readFileSync(p.join(d,'interface.html'),'utf8');
 const manifest={name:'الشمس وضحاها',short_name:'الشمس وضحاها',description:'مزولة شمسية ثلاثية الأبعاد ومواقيت الفضائل',lang:'ar',dir:'rtl',start_url:'./',scope:'./',display:'standalone',background_color:'#101c16',theme_color:'#101c16',icons:[{src:'icon-192.png',sizes:'192x192',type:'image/png',purpose:'any'},{src:'icon-512.png',sizes:'512x512',type:'image/png',purpose:'any maskable'}]};
 fs.writeFileSync(p.join(d,'manifest.webmanifest'),JSON.stringify(manifest,null,2));
 const inline=scripts.map(n=>'<script>\n'+fs.readFileSync(p.join(d,n),'utf8').replace(/<\/script/gi,'<\\/script')+'\n</script>').join('\n');
-fs.writeFileSync(p.join(__dirname,'Shams_Wa_Duha_V1.0.1_Preview.html'),template.replace('<!--PWA-->','').replace('<!--SCRIPTS-->',inline));
+fs.writeFileSync(p.join(__dirname,'Shams_Wa_Duha_V1.0.2_Preview.html'),template.replace('<!--PWA-->','').replace('<!--SCRIPTS-->',inline));
 // A self-contained HTML shell prevents an older service worker serving a
 // new page with an old app.js during an upgrade. The independent source files
 // remain in GitHub for maintenance and the Kitaban integration.
-const release='1.0.1-r2';
+const release='1.0.2';
 const pwa='<meta name="shams-release" content="'+release+'"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png">';
 fs.writeFileSync(p.join(d,'index.html'),template.replace('<!--PWA-->',pwa).replace('<!--SCRIPTS-->',inline));
 const assets=['./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png'];
@@ -39,6 +39,7 @@ const api=new Function(code+'\nreturn {paintDial,stateAt,fiqhChoices};')();
 const loc={lat:29.27,lon:48.02,zone:'Asia/Kuwait'};
 const st=api.stateAt(Date.parse('2026-12-26T14:15:00+03:00'),loc,'sistani');
 for(const [file,size] of [['icon-192.png',192],['icon-512.png',512],['apple-touch-icon.png',180]]){
+ if(fs.existsSync(p.join(d,file))&&!process.argv.includes('--icons'))continue;
  const cv=createCanvas(size,size),ctx=cv.getContext('2d');api.paintDial(ctx,size,size,st,{pitch:24,heading:0},{qibla:false});ctx.globalCompositeOperation='destination-over';ctx.fillStyle='#101c16';ctx.fillRect(0,0,size,size);fs.writeFileSync(p.join(d,file),cv.toBuffer('image/png'))
 }
 console.log('Standalone preview and PWA generated.');
