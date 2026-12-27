@@ -28,3 +28,5 @@ V1.1.1: stable local eclipse event titles across phases; larger Sun/Moon and ful
 The lunar disc remains visible as a subdued black marker during an ordinary new Moon above the horizon; only a true eclipse changes the solar disc.
 
 V1.1.2: draw the whole dark lunar disc during solar eclipses with true angular separation and radius ratio.
+
+V1.1.3: continuous lunar/solar sky rendering with shared topocentric positions and smooth angular display scaling before, during and after conjunction.
