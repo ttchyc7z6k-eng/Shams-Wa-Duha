@@ -1,7 +1,7 @@
 # الشمس وضحاها | Shams Wa Duha
 **فكرة وتطوير: يوسف العبدالمحسن**
 
-V1.1.0 — Interactive solar dial, prayer virtues, and Qibla guidance.
+V1.1.1 — Interactive solar dial, prayer virtues, and Qibla guidance.
 
 ## Web app
 The application is served from this repository's root on GitHub Pages. Open `index.html` via an HTTPS static host. No server-side dependency or account is required.
@@ -22,4 +22,7 @@ Authority profiles were ported from the approved Kitaban Timings v22.2.0 source.
 ## Shared sundial release source
 This repository is the canonical source for the sundial. Build the self-contained index.html once, then copy that exact artifact and the matching JavaScript sources to Kitaban’s official/sundial/ directory when the release is approved. Verify hashes before publishing both repositories. Kitaban retains its independent navigation, shared settings, application service worker and release version. Do not develop a divergent sundial in Kitaban or publish either application automatically without approval.
 
-V1.1.0 release: includes 350 searchable cities, automatic DST, visible location, reversed northern-noon dial direction, live Open-Meteo temperature (hidden in simulation), optional Moon and local solar/lunar eclipse rendering powered by the same MIT-licensed Astronomy Engine as Kitaban. 
+V1.1.1 release: includes 350 searchable cities, automatic DST, visible location, reversed northern-noon dial direction, live Open-Meteo temperature (hidden in simulation), optional Moon and local solar/lunar eclipse rendering powered by the same MIT-licensed Astronomy Engine as Kitaban. 
+
+V1.1.1: stable local eclipse event titles across phases; larger Sun/Moon and full-width dial; right-aligned location and white HH:mm:ss time.
+The lunar disc remains visible as a subdued black marker during an ordinary new Moon above the horizon; only a true eclipse changes the solar disc.

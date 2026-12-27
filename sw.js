@@ -1,4 +1,4 @@
-const NAME='shams-v1.1.0',RELEASE='1.1.0',ASSETS=["./manifest.webmanifest","./icon-192.png","./icon-512.png","./apple-touch-icon.png"];
+const NAME='shams-v1.1.1',RELEASE='1.1.1',ASSETS=["./manifest.webmanifest","./icon-192.png","./icon-512.png","./apple-touch-icon.png"];
 const scope=new URL(self.registration.scope),shell=new URL('index.html',scope).href,root=scope.href;
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(NAME);
