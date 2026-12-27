@@ -1,7 +1,7 @@
 # الشمس وضحاها | Shams Wa Duha
 **فكرة وتطوير: يوسف العبدالمحسن**
 
-V1.0.2 — Interactive solar dial, prayer virtues, and Qibla guidance.
+V1.0.3 — Interactive solar dial, prayer virtues, and Qibla guidance.
 
 ## Web app
 The application is served from this repository's root on GitHub Pages. Open `index.html` via an HTTPS static host. No server-side dependency or account is required.
@@ -15,9 +15,9 @@ The application is served from this repository's root on GitHub Pages. Open `ind
 
 ## Source and tests
 The root contains the deployable application, its source template (`interface.html`), astronomy and fiqh calculations, renderer and controls.
-Run `node build.cjs` to regenerate the static shell, manifest, icons, and local standalone preview. The build and tests use `@napi-rs/canvas`. Run `node test.cjs`, `node ui-test.cjs` and `node regression-102.cjs`. These tests verify calculations and simulated DOM interactions; they do not replace physical device testing.
+Run `node build.cjs` to regenerate the static shell, manifest, icons, and local standalone preview. The build and tests use `@napi-rs/canvas`. Run `node test.cjs`, `node ui-test.cjs` and `node regression-103.cjs`. These tests verify calculations and simulated DOM interactions; they do not replace physical device testing.
 
-Authority profiles were ported from the approved Kitaban Timings v22.2.0 source. The standalone application retains independent preferences. Kitaban V23.0.1 incorporates the same dial engine as an alternate home view with shared location and authority settings; the Scriptable widgets are unchanged.
+Authority profiles were ported from the approved Kitaban Timings v22.2.0 source. The standalone application retains independent preferences. Kitaban V23.0.2 incorporates the same dial engine as an alternate home view with shared location and authority settings; the Scriptable widgets are unchanged.
 
 ## Shared sundial release source
 This repository is the canonical source for the sundial. Build the self-contained index.html once, then copy that exact artifact and the matching JavaScript sources to Kitaban’s official/sundial/ directory when the release is approved. Verify hashes before publishing both repositories. Kitaban retains its independent navigation, shared settings, application service worker and release version. Do not develop a divergent sundial in Kitaban or publish either application automatically without approval.
